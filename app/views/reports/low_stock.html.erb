@@ -1,0 +1,28 @@
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Low Stock Products</h1>
+<% if @products.any? %>
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse bg-white shadow-md rounded-lg">
+      <thead>
+        <tr class="bg-gray-100 text-gray-700">
+          <th class="border-b p-4 text-left">Name</th>
+          <th class="border-b p-4 text-left">SKU</th>
+          <th class="border-b p-4 text-left">Stock</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @products.each do |product| %>
+          <tr class="hover:bg-gray-50 transition duration-150">
+            <td class="border-b p-4"><%= product.name %></td>
+            <td class="border-b p-4"><%= product.sku %></td>
+            <td class="border-b p-4"><%= product.stock %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-4">
+    <%== pagy_nav(@pagy) %>
+  </div>
+<% else %>
+  <p class="text-gray-600 bg-gray-100 p-4 rounded-md">No low stock products.</p>
+<% end %>

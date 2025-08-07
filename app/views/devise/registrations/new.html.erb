@@ -1,0 +1,92 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div>
+      <div class="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-blue-100">
+        <i class="fas fa-user-plus text-blue-600 text-2xl"></i>
+      </div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+        Create your account
+      </h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        Join the inventory management system
+      </p>
+    </div>
+    
+    <div class="bg-white py-8 px-6 shadow-sm rounded-lg">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-6" }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div>
+          <%= f.label :email, class: "block text-sm font-medium text-gray-700" do %>
+            <i class="fas fa-envelope mr-1 text-gray-500"></i>
+            Email address
+          <% end %>
+          <div class="mt-1">
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+                class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150",
+                placeholder: "Enter your email" %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :password, class: "block text-sm font-medium text-gray-700" do %>
+            <i class="fas fa-lock mr-1 text-gray-500"></i>
+            Password
+          <% end %>
+          <div class="mt-1">
+            <%= f.password_field :password, autocomplete: "new-password", 
+                class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150",
+                placeholder: "Create a password" %>
+            <% if @minimum_password_length %>
+              <p class="mt-1 text-xs text-gray-500">
+                <i class="fas fa-info-circle mr-1"></i>
+                <%= @minimum_password_length %> characters minimum
+              </p>
+            <% end %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-700" do %>
+            <i class="fas fa-lock mr-1 text-gray-500"></i>
+            Confirm password
+          <% end %>
+          <div class="mt-1">
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+                class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150",
+                placeholder: "Confirm your password" %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.submit "Create account", 
+              class: "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150" do %>
+            <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+              <i class="fas fa-user-plus text-blue-500 group-hover:text-blue-400"></i>
+            </span>
+            Create account
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="mt-6">
+        <div class="relative">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-300" />
+          </div>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-2 bg-white text-gray-500">Already have an account?</span>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <%= link_to new_session_path(resource_name), 
+              class: "w-full flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150" do %>
+            <i class="fas fa-sign-in-alt mr-2"></i>
+            Sign in instead
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

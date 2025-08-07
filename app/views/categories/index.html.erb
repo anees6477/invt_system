@@ -1,0 +1,167 @@
+<div class="bg-white shadow-sm rounded-lg">
+  <!-- Header -->
+  <div class="px-6 py-4 border-b border-gray-200">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">
+          <i class="fas fa-tags mr-2 text-blue-600"></i>
+          Categories
+        </h1>
+        <p class="mt-1 text-sm text-gray-500">
+          Organize your products by categories
+        </p>
+      </div>
+      
+      <% if can? :create, Category %>
+        <div class="mt-4 sm:mt-0">
+          <%= link_to new_category_path, class: 'inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150' do %>
+            <i class="fas fa-plus mr-2"></i>
+            Add New Category
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="px-6 py-4">
+    <% if @categories.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% @categories.each do |category| %>
+          <div class="bg-white border border-gray-200 rounded-lg shadow-sm hover:shadow-md transition duration-200 overflow-hidden">
+            <!-- Category Header -->
+            <div class="p-4 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-indigo-50">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                  <div class="flex-shrink-0">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <i class="fas fa-folder text-blue-600 text-lg"></i>
+                    </div>
+                  </div>
+                  <div class="ml-3">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                      <%= category.name %>
+                    </h3>
+                    <p class="text-sm text-gray-500">
+                      <%= pluralize(category.products.count, 'product') %>
+                    </p>
+                  </div>
+                </div>
+                
+                <div class="flex space-x-2">
+                  <% if can? :update, category %>
+                    <%= link_to edit_category_path(category), class: 'text-blue-600 hover:text-blue-800 text-sm font-medium transition duration-150', title: 'Edit Category' do %>
+                      <i class="fas fa-edit"></i>
+                    <% end %>
+                  <% end %>
+                  <% if can? :destroy, category %>
+                    <%= link_to category_path(category), data: { turbo_method: :delete, turbo_confirm: 'Are you sure you want to delete this category?' }, 
+                        class: 'text-red-600 hover:text-red-800 text-sm font-medium transition duration-150', title: 'Delete Category' do %>
+                      <i class="fas fa-trash"></i>
+                    <% end %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+
+            <!-- Products List -->
+            <div class="p-4">
+              <% if category.products.any? %>
+                <div class="space-y-3">
+                  <% category.products.limit(5).each do |product| %>
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900 truncate">
+                          <%= product.name %>
+                        </p>
+                        <p class="text-xs text-gray-500">
+                          SKU: <%= product.sku %>
+                        </p>
+                      </div>
+                      <div class="flex items-center space-x-2 ml-4">
+                        <span class="text-sm font-semibold text-green-600">
+                          $<%= number_with_precision(product.price, precision: 2) %>
+                        </span>
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium <%= product.stock > 10 ? 'bg-green-100 text-green-800' : product.stock > 0 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800' %>">
+                          <%= product.stock %>
+                        </span>
+                      </div>
+                    </div>
+                  <% end %>
+                  
+                  <% if category.products.count > 5 %>
+                    <div class="text-center pt-2">
+                      <span class="text-sm text-gray-500">
+                        +<%= category.products.count - 5 %> more products
+                      </span>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <div class="text-center py-6">
+                  <div class="mx-auto h-8 w-8 text-gray-400">
+                    <i class="fas fa-box-open text-2xl"></i>
+                  </div>
+                  <p class="mt-2 text-sm text-gray-500">No products in this category</p>
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Category Actions -->
+            <div class="px-4 py-3 bg-gray-50 border-t border-gray-100">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 text-sm text-gray-500">
+                  <span>
+                    <i class="fas fa-boxes mr-1"></i>
+                    <%= category.products.count %> products
+                  </span>
+                  <span>
+                    <i class="fas fa-dollar-sign mr-1"></i>
+                    $<%= number_with_precision(category.products.sum(:price), precision: 2) %> total value
+                  </span>
+                </div>
+                
+                <div class="flex space-x-2">
+                  <% if can? :create, Product %>
+                    <%= link_to new_product_path(category_id: category.id), class: 'text-blue-600 hover:text-blue-800 text-sm font-medium transition duration-150', title: 'Add Product to Category' do %>
+                      <i class="fas fa-plus mr-1"></i>
+                      Add Product
+                    <% end %>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Pagination -->
+      <% if @pagy %>
+        <div class="mt-8 flex items-center justify-center">
+          <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6 rounded-lg shadow-sm">
+            <%== pagy_nav(@pagy) %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <!-- Empty State -->
+      <div class="text-center py-12">
+        <div class="mx-auto h-12 w-12 text-gray-400">
+          <i class="fas fa-tags text-4xl"></i>
+        </div>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">No categories</h3>
+        <p class="mt-1 text-sm text-gray-500">
+          Get started by creating your first category.
+        </p>
+        <% if can? :create, Category %>
+          <div class="mt-6">
+            <%= link_to new_category_path, class: 'inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500' do %>
+              <i class="fas fa-plus mr-2"></i>
+              Add Category
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

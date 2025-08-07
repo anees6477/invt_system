@@ -1,0 +1,389 @@
+<div class="space-y-6 animate-fade-in">
+  <!-- Welcome Header -->
+  <div class="card hover-lift">
+    <div class="card-header bg-gradient-to-r from-blue-50 to-indigo-50">
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">
+            <i class="fas fa-tachometer-alt mr-3 text-blue-600"></i>
+            Admin Dashboard
+          </h1>
+          <p class="mt-2 text-gray-600">
+            Welcome back, <span class="font-semibold text-blue-600"><%= current_user.email %></span>! Here's what's happening with your inventory.
+          </p>
+        </div>
+        <div class="text-right">
+          <div class="bg-white rounded-lg p-3 shadow-sm">
+            <p class="text-xs text-gray-500 uppercase tracking-wide">Last updated</p>
+            <p class="text-sm font-semibold text-gray-900"><%= Time.current.strftime("%B %d, %Y") %></p>
+            <p class="text-xs text-gray-500"><%= Time.current.strftime("%I:%M %p") %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Total Products -->
+    <div class="card hover-lift animate-slide-up" style="animation-delay: 0.1s;">
+      <div class="p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-boxes text-white text-xl"></i>
+            </div>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Total Products</p>
+            <p class="text-2xl font-bold text-gray-900"><%= @total_products %></p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex items-center text-sm text-gray-500">
+            <i class="fas fa-chart-line mr-1 text-green-500"></i>
+            <span>Active inventory items</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-blue-50 to-blue-100 px-6 py-3">
+        <div class="text-sm">
+          <%= link_to products_path, class: 'font-medium text-blue-600 hover:text-blue-700 transition duration-150' do %>
+            View all products <i class="fas fa-arrow-right ml-1"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Categories -->
+    <div class="card hover-lift animate-slide-up" style="animation-delay: 0.2s;">
+      <div class="p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-tags text-white text-xl"></i>
+            </div>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Categories</p>
+            <p class="text-2xl font-bold text-gray-900"><%= @total_categories %></p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex items-center text-sm text-gray-500">
+            <i class="fas fa-folder mr-1 text-green-500"></i>
+            <span>Product categories</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-green-50 to-green-100 px-6 py-3">
+        <div class="text-sm">
+          <%= link_to categories_path, class: 'font-medium text-green-600 hover:text-green-700 transition duration-150' do %>
+            Manage categories <i class="fas fa-arrow-right ml-1"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Low Stock Alert -->
+    <div class="card hover-lift animate-slide-up" style="animation-delay: 0.3s;">
+      <div class="p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-exclamation-triangle text-white text-xl"></i>
+            </div>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Low Stock Items</p>
+            <p class="text-2xl font-bold text-gray-900"><%= @low_stock_products %></p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex items-center text-sm text-gray-500">
+            <i class="fas fa-exclamation-circle mr-1 text-yellow-500"></i>
+            <span>Need attention</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-yellow-50 to-orange-50 px-6 py-3">
+        <div class="text-sm">
+          <%= link_to low_stock_reports_path, class: 'font-medium text-yellow-600 hover:text-yellow-700 transition duration-150' do %>
+            View low stock <i class="fas fa-arrow-right ml-1"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Value -->
+    <div class="card hover-lift animate-slide-up" style="animation-delay: 0.4s;">
+      <div class="p-6">
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+              <i class="fas fa-dollar-sign text-white text-xl"></i>
+            </div>
+          </div>
+          <div class="ml-4">
+            <p class="text-sm font-medium text-gray-600">Total Value</p>
+            <p class="text-2xl font-bold text-gray-900">$<%= number_with_precision(@total_inventory_value, precision: 2) %></p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="flex items-center text-sm text-gray-500">
+            <i class="fas fa-chart-bar mr-1 text-purple-500"></i>
+            <span>Inventory worth</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-gradient-to-r from-purple-50 to-purple-100 px-6 py-3">
+        <div class="text-sm">
+          <%= link_to export_csv_reports_path, class: 'font-medium text-purple-600 hover:text-purple-700 transition duration-150' do %>
+            Export report <i class="fas fa-arrow-right ml-1"></i>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Recent Products -->
+    <div class="card hover-lift animate-slide-up" style="animation-delay: 0.5s;">
+      <div class="card-header bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-gray-900">
+            <i class="fas fa-clock mr-2 text-blue-600"></i>
+            Recent Products
+          </h2>
+          <%= link_to products_path, class: 'text-sm text-blue-600 hover:text-blue-700 transition duration-150' do %>
+            View all <i class="fas fa-arrow-right ml-1"></i>
+          <% end %>
+        </div>
+      </div>
+      <div class="card-body">
+        <% if @recent_products.any? %>
+          <div class="space-y-4">
+            <% @recent_products.each do |product| %>
+              <div class="flex items-center space-x-4 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition duration-150">
+                <div class="flex-shrink-0">
+                  <div class="w-10 h-10 bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-box text-blue-600"></i>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-medium text-gray-900 truncate">
+                    <%= product.name %>
+                  </p>
+                  <p class="text-xs text-gray-500">
+                    Added <%= time_ago_in_words(product.created_at) %> ago
+                  </p>
+                </div>
+                <div class="flex-shrink-0">
+                  <span class="status-badge <%= product.stock > 10 ? 'status-success' : product.stock > 0 ? 'status-warning' : 'status-danger' %>">
+                    <i class="fas fa-circle mr-1 text-xs"></i>
+                    <%= product.stock %> in stock
+                  </span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-8">
+            <div class="mx-auto h-12 w-12 text-gray-400 mb-4">
+              <i class="fas fa-box-open text-3xl"></i>
+            </div>
+            <p class="text-sm text-gray-500">No products yet</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Category Statistics -->
+    <div class="card hover-lift animate-slide-up" style="animation-delay: 0.6s;">
+      <div class="card-header bg-gradient-to-r from-green-50 to-emerald-50">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-gray-900">
+            <i class="fas fa-chart-pie mr-2 text-green-600"></i>
+            Top Categories
+          </h2>
+          <%= link_to categories_path, class: 'text-sm text-green-600 hover:text-green-700 transition duration-150' do %>
+            View all <i class="fas fa-arrow-right ml-1"></i>
+          <% end %>
+        </div>
+      </div>
+      <div class="card-body">
+        <% if @category_stats.any? %>
+          <div class="space-y-4">
+            <% @category_stats.each do |category| %>
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition duration-150">
+                <div class="flex items-center space-x-3">
+                  <div class="w-8 h-8 bg-gradient-to-r from-green-100 to-green-200 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-folder text-green-600 text-sm"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-900"><%= category.name %></p>
+                    <p class="text-xs text-gray-500"><%= category.product_count %> products</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-sm font-semibold text-gray-900">
+                    $<%= number_with_precision(category.total_value || 0, precision: 2) %>
+                  </p>
+                  <p class="text-xs text-gray-500">Total value</p>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-8">
+            <div class="mx-auto h-12 w-12 text-gray-400 mb-4">
+              <i class="fas fa-tags text-3xl"></i>
+            </div>
+            <p class="text-sm text-gray-500">No categories yet</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="card hover-lift animate-slide-up" style="animation-delay: 0.7s;">
+    <div class="card-header bg-gradient-to-r from-purple-50 to-indigo-50">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold text-gray-900">
+          <i class="fas fa-history mr-2 text-purple-600"></i>
+          Recent Inventory Activity
+        </h2>
+        <%= link_to inventory_logs_path, class: 'text-sm text-purple-600 hover:text-purple-700 transition duration-150' do %>
+          View all logs <i class="fas fa-arrow-right ml-1"></i>
+        <% end %>
+      </div>
+    </div>
+    <div class="card-body">
+      <% if @recent_inventory_logs.any? %>
+        <div class="overflow-hidden">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Product</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Operation</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quantity</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+              </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+              <% @recent_inventory_logs.each do |log| %>
+                <tr class="hover:bg-gray-50 transition duration-150">
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                      <div class="flex-shrink-0 h-8 w-8">
+                        <div class="h-8 w-8 bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg flex items-center justify-center">
+                          <i class="fas fa-box text-blue-600 text-xs"></i>
+                        </div>
+                      </div>
+                      <div class="ml-3">
+                        <div class="text-sm font-medium text-gray-900"><%= log.product.name %></div>
+                        <div class="text-sm text-gray-500"><%= log.product.sku %></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="status-badge <%= log.operation == 'stock_in' ? 'status-success' : 'status-danger' %>">
+                      <i class="fas <%= log.operation == 'stock_in' ? 'fa-arrow-up' : 'fa-arrow-down' %> mr-1"></i>
+                      <%= log.operation.humanize %>
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900 font-medium">
+                      <%= log.quantity %>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                      units
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-gray-900">
+                      <%= log.created_at.strftime("%B %d, %Y") %>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                      <%= log.created_at.strftime("%I:%M %p") %>
+                    </div>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="text-center py-8">
+          <div class="mx-auto h-12 w-12 text-gray-400 mb-4">
+            <i class="fas fa-history text-3xl"></i>
+          </div>
+          <p class="text-sm text-gray-500">No recent activity</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="card hover-lift animate-slide-up" style="animation-delay: 0.8s;">
+    <div class="card-header bg-gradient-to-r from-orange-50 to-red-50">
+      <h2 class="text-lg font-semibold text-gray-900">
+        <i class="fas fa-bolt mr-2 text-orange-600"></i>
+        Quick Actions
+      </h2>
+    </div>
+    <div class="card-body">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <%= link_to new_product_path, class: 'flex items-center p-4 border border-gray-200 rounded-lg hover:bg-blue-50 hover:border-blue-300 transition duration-150 group' do %>
+          <div class="flex-shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-r from-blue-100 to-blue-200 rounded-lg flex items-center justify-center group-hover:from-blue-200 group-hover:to-blue-300 transition duration-150">
+              <i class="fas fa-plus text-blue-600 group-hover:text-blue-700"></i>
+            </div>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm font-medium text-gray-900 group-hover:text-blue-700">Add Product</p>
+            <p class="text-xs text-gray-500">Create new product</p>
+          </div>
+        <% end %>
+
+        <%= link_to new_category_path, class: 'flex items-center p-4 border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-300 transition duration-150 group' do %>
+          <div class="flex-shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-r from-green-100 to-green-200 rounded-lg flex items-center justify-center group-hover:from-green-200 group-hover:to-green-300 transition duration-150">
+              <i class="fas fa-folder-plus text-green-600 group-hover:text-green-700"></i>
+            </div>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm font-medium text-gray-900 group-hover:text-green-700">Add Category</p>
+            <p class="text-xs text-gray-500">Create new category</p>
+          </div>
+        <% end %>
+
+        <%= link_to low_stock_reports_path, class: 'flex items-center p-4 border border-gray-200 rounded-lg hover:bg-yellow-50 hover:border-yellow-300 transition duration-150 group' do %>
+          <div class="flex-shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-lg flex items-center justify-center group-hover:from-yellow-200 group-hover:to-yellow-300 transition duration-150">
+              <i class="fas fa-exclamation-triangle text-yellow-600 group-hover:text-yellow-700"></i>
+            </div>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm font-medium text-gray-900 group-hover:text-yellow-700">Low Stock Report</p>
+            <p class="text-xs text-gray-500">View low stock items</p>
+          </div>
+        <% end %>
+
+        <%= link_to export_csv_reports_path, class: 'flex items-center p-4 border border-gray-200 rounded-lg hover:bg-purple-50 hover:border-purple-300 transition duration-150 group' do %>
+          <div class="flex-shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-r from-purple-100 to-purple-200 rounded-lg flex items-center justify-center group-hover:from-purple-200 group-hover:to-purple-300 transition duration-150">
+              <i class="fas fa-download text-purple-600 group-hover:text-purple-700"></i>
+            </div>
+          </div>
+          <div class="ml-3">
+            <p class="text-sm font-medium text-gray-900 group-hover:text-purple-700">Export Data</p>
+            <p class="text-xs text-gray-500">Download CSV report</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div> 
