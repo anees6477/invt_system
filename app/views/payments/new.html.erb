@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <%= javascript_include_tag 'https://js.stripe.com/v3/' %>
+</head>
+<body>
+  <div class="bg-white shadow-sm rounded-lg p-6 max-w-2xl mx-auto mt-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-4">
+      <i class="fas fa-credit-card mr-2 text-blue-600"></i>
+      Checkout
+    </h1>
+    <p class="text-sm text-gray-500 mb-6">
+      Total: $<%= number_with_precision(@total, precision: 2) %>
+    </p>
+    
+    <form id="payment-form" data-stripe-publishable-key="<%= Rails.configuration.stripe[:publishable_key] %>" data-client-secret="<%= @payment_intent.client_secret %>">
+      <div id="payment-element" class="mb-4"></div>
+      <button id="submit" class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150">
+        <span id="button-text">Pay Now</span>
+        <div id="spinner" class="hidden spinner"></div>
+      </button>
+      <div id="payment-message" class="mt-4 text-sm text-red-600 hidden"></div>
+    </form>
+    
+    <script>
+      const stripe = Stripe(document.getElementById('payment-form').getAttribute('data-stripe-publishable-key'));
+      const elements = stripe.elements({ clientSecret: document.getElementById('payment-form').getAttribute('data-client-secret') });
+      const paymentElement = elements.create('payment');
+      paymentElement.mount('#payment-element');
+
+      const form = document.getElementById('payment-form');
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        document.getElementById('submit').disabled = true;
+        document.getElementById('spinner').classList.remove('hidden');
+        document.getElementById('button-text').classList.add('hidden');
+
+        const { error } = await stripe.confirmPayment({
+          elements,
+          confirmParams: {
+            return_url: '<%= payment_carts_url(payment_intent_id: @payment_intent.id) %>',
+          },
+        });
+
+        if (error) {
+          document.getElementById('payment-message').classList.remove('hidden');
+          document.getElementById('payment-message').textContent = error.message;
+          document.getElementById('submit').disabled = false;
+          document.getElementById('spinner').classList.add('hidden');
+          document.getElementById('button-text').classList.remove('hidden');
+        }
+      });
+    </script>
+    
+    <style>
+      .spinner {
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-left-color: #ffffff;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </div>
+</body>
+</html>

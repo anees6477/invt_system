@@ -146,12 +146,11 @@
                   Insufficient Stock
                 </button>
               <% else %>
-                <%= link_to place_order_carts_path, 
-                    data: { turbo_method: :post, turbo_confirm: 'Are you sure you want to place this order?' }, 
-                    class: 'w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150' do %>
-                  <i class="fas fa-check mr-2"></i>
-                  Place Order
-                <% end %>
+                <%= button_to "Proceed to Payment",
+                place_order_carts_path,
+                method: :post,
+                data: { turbo: false },
+                class: "w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150" %>
               <% end %>
             </div>
             

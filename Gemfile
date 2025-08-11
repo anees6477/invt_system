@@ -33,6 +33,9 @@ gem 'tailwindcss-rails'
 gem 'csv'
 gem 'pagy'
 gem 'cancancan'
+gem 'stripe'
+gem 'dotenv-rails', groups: [:development, :test]
+
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
