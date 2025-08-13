@@ -11,6 +11,13 @@ class ProductsController < ApplicationController
   end
 
   def show
+    def show
+    @product = Product.find(params[:id])
+    Rails.logger.info "Product loaded: #{@product.inspect}"
+  rescue ActiveRecord::RecordNotFound => e
+    Rails.logger.error "Product not found: #{e.message}"
+    redirect_to products_path, alert: 'Product not found.'
+  end
   end
 
   def new

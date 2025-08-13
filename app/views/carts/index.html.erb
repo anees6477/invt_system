@@ -11,7 +11,6 @@
           Review and manage your items
         </p>
       </div>
-      
       <div class="mt-4 sm:mt-0">
         <%= link_to products_path, class: 'inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150' do %>
           <i class="fas fa-arrow-left mr-2"></i>
@@ -23,12 +22,12 @@
 
   <!-- Content -->
   <div class="px-6 py-4">
-    <% if @carts.any? %>
+    <% if @cart_items.any? %>
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <!-- Cart Items -->
         <div class="lg:col-span-2">
           <div class="space-y-4">
-            <% @carts.each do |cart| %>
+            <% @cart_items.each do |cart_item| %>
               <div class="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-md transition duration-200">
                 <div class="flex items-center space-x-4">
                   <!-- Product Image Placeholder -->
@@ -37,65 +36,60 @@
                       <i class="fas fa-box text-gray-400 text-xl"></i>
                     </div>
                   </div>
-                  
                   <!-- Product Details -->
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between">
                       <div>
                         <h3 class="text-lg font-medium text-gray-900">
-                          <%= cart.product.name %>
+                          <%= cart_item.product.name %>
                         </h3>
                         <p class="text-sm text-gray-500">
-                          SKU: <%= cart.product.sku %>
+                          SKU: <%= cart_item.product.sku %>
                         </p>
                         <p class="text-sm text-gray-500">
-                          Category: <%= cart.product.category&.name || 'No category' %>
+                          Category: <%= cart_item.product.category&.name || 'No category' %>
                         </p>
                       </div>
-                      
                       <div class="text-right">
                         <p class="text-lg font-semibold text-green-600">
-                          $<%= number_with_precision(cart.product.price * cart.quantity, precision: 2) %>
+                          $<%= number_with_precision(cart_item.product.price * cart_item.quantity, precision: 2) %>
                         </p>
                         <p class="text-sm text-gray-500">
-                          $<%= number_with_precision(cart.product.price, precision: 2) %> each
+                          $<%= number_with_precision(cart_item.product.price, precision: 2) %> each
                         </p>
                       </div>
                     </div>
-                    
                     <!-- Quantity and Actions -->
                     <div class="mt-4 flex items-center justify-between">
                       <div class="flex items-center space-x-3">
                         <span class="text-sm font-medium text-gray-700">Quantity:</span>
                         <div class="flex items-center border border-gray-300 rounded-md">
-                          <%= link_to cart_path(cart, cart: { quantity: [cart.quantity - 1, 1].max }), 
+                          <%= link_to cart_path(cart_item, cart: { quantity: [cart_item.quantity - 1, 1].max }), 
                               data: { turbo_method: :patch }, 
                               class: 'px-3 py-1 text-gray-600 hover:text-gray-800 hover:bg-gray-50 transition duration-150' do %>
                             <i class="fas fa-minus text-xs"></i>
                           <% end %>
                           <span class="px-3 py-1 text-sm font-medium text-gray-900">
-                            <%= cart.quantity %>
+                            <%= cart_item.quantity %>
                           </span>
-                          <%= link_to cart_path(cart, cart: { quantity: cart.quantity + 1 }), 
+                          <%= link_to cart_path(cart_item, cart: { quantity: cart_item.quantity + 1 }), 
                               data: { turbo_method: :patch }, 
                               class: 'px-3 py-1 text-gray-600 hover:text-gray-800 hover:bg-gray-50 transition duration-150' do %>
                             <i class="fas fa-plus text-xs"></i>
                           <% end %>
                         </div>
-                        
                         <!-- Stock Status -->
-                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium <%= cart.product.stock >= cart.quantity ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
+                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium <%= cart_item.product.stock >= cart_item.quantity ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' %>">
                           <i class="fas fa-circle mr-1 text-xs"></i>
-                          <% if cart.product.stock >= cart.quantity %>
+                          <% if cart_item.product.stock >= cart_item.quantity %>
                             In Stock
                           <% else %>
                             Insufficient Stock
                           <% end %>
                         </span>
                       </div>
-                      
                       <!-- Remove Button -->
-                      <%= link_to cart_path(cart), 
+                      <%= link_to cart_path(cart_item), 
                           data: { turbo_method: :delete, turbo_confirm: 'Are you sure you want to remove this item from your cart?' }, 
                           class: 'text-red-600 hover:text-red-800 font-medium transition duration-150' do %>
                         <i class="fas fa-trash mr-1"></i>
@@ -116,45 +110,37 @@
               <i class="fas fa-receipt mr-2 text-blue-600"></i>
               Order Summary
             </h2>
-            
             <div class="space-y-3">
               <div class="flex justify-between text-sm">
-                <span class="text-gray-600">Items (<%= @carts.count %>)</span>
-                <span class="text-gray-900"><%= @carts.count %></span>
+                <span class="text-gray-600">Items (<%= @cart_items.count %>)</span>
+                <span class="text-gray-900"><%= @cart_items.count %></span>
               </div>
-              
               <div class="flex justify-between text-sm">
                 <span class="text-gray-600">Total Quantity</span>
-                <span class="text-gray-900"><%= @carts.sum(&:quantity) %></span>
+                <span class="text-gray-900"><%= @cart_items.sum(&:quantity) %></span>
               </div>
-              
               <div class="border-t border-gray-200 pt-3">
                 <div class="flex justify-between text-base font-semibold">
                   <span class="text-gray-900">Total</span>
                   <span class="text-green-600">
-                    $<%= number_with_precision(@carts.sum { |cart| cart.product.price * cart.quantity }, precision: 2) %>
+                    $<%= number_with_precision(@cart_items.sum { |cart_item| cart_item.product.price * cart_item.quantity }, precision: 2) %>
                   </span>
                 </div>
               </div>
             </div>
-            
-            <!-- Place Order Button -->
+            <!-- Proceed to Payment Button -->
             <div class="mt-6">
-              <% if @carts.any? { |cart| cart.product.stock < cart.quantity } %>
+              <% if @cart_items.any? { |cart_item| cart_item.product.stock < cart_item.quantity } %>
                 <button disabled class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-400 bg-gray-100 cursor-not-allowed">
                   <i class="fas fa-exclamation-triangle mr-2"></i>
                   Insufficient Stock
                 </button>
               <% else %>
-                <%= link_to place_order_carts_path, 
-                    data: { turbo_method: :post, turbo_confirm: 'Are you sure you want to place this order?' }, 
-                    class: 'w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150' do %>
-                  <i class="fas fa-check mr-2"></i>
-                  Place Order
+                <%= form_with url: create_checkout_session_carts_path, method: :post, local: true, data: { turbo: false }, class: 'w-full' do %>
+                  <%= submit_tag "Proceed to Payment", class: "w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150" %>
                 <% end %>
               <% end %>
             </div>
-            
             <!-- Cart Tips -->
             <div class="mt-4 p-3 bg-blue-50 rounded-md">
               <div class="flex">
@@ -163,7 +149,7 @@
                 </div>
                 <div class="ml-3">
                   <p class="text-sm text-blue-700">
-                    Orders will be processed immediately and inventory will be updated automatically.
+                    You will be redirected to Stripe to complete your payment.
                   </p>
                 </div>
               </div>
@@ -171,15 +157,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Pagination -->
-      <% if @pagy %>
-        <div class="mt-8 flex items-center justify-center">
-          <div class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6 rounded-lg shadow-sm">
-            <%== pagy_nav(@pagy) %>
-          </div>
-        </div>
-      <% end %>
     <% else %>
       <!-- Empty Cart -->
       <div class="text-center py-12">

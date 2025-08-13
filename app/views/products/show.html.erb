@@ -121,19 +121,19 @@
           </h3>
           
           <div class="space-y-3">
-            <% if @product.stock > 0 %>
-              <%= link_to carts_path(cart: { product_id: @product.id, quantity: 1 }), 
-                  data: { turbo_method: :post }, 
-                  class: 'w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150' do %>
-                <i class="fas fa-cart-plus mr-2"></i>
-                Add to Cart
-              <% end %>
-            <% else %>
-              <button disabled class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-400 bg-gray-100 cursor-not-allowed">
-                <i class="fas fa-cart-plus mr-2"></i>
-                Out of Stock
-              </button>
-            <% end %>
+       <% if @product.stock > 0 %>
+  <%= form_with url: carts_path, method: :post, local: true, data: { turbo: false }, class: 'w-full', html: { onsubmit: "console.log('Form submitted with product_id: #{@product.id}'); alert('Submitting form with product_id: #{@product.id}');" } do %>
+    <%= hidden_field_tag :product_id, @product.id %>
+    <%= number_field_tag :quantity, 1, min: 1, max: @product.stock, class: 'border border-gray-300 rounded-md p-1 w-16 mb-2' %>
+    <%= submit_tag 'Add to Cart', class: 'w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition duration-150' %>
+  <% end %>
+<% else %>
+  <button disabled class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-400 bg-gray-100 cursor-not-allowed">
+    <i class="fas fa-cart-plus mr-2"></i>
+    Out of Stock
+  </button>
+<% end %>
+
             
             <% if current_user&.admin? %>
               <%= link_to edit_product_path(@product), 
